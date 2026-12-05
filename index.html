@@ -3,6 +3,15 @@
 <head>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <script>window.__BOOTH__=true;window.__API__="https://script.google.com/macros/s/AKfycbx7kNLaSdhLFrhVkI21woCQnbaRqy6lgvMvmQNwQgwCQl0HBqmodfQ1ErfEwSHw9oMuzg/exec";</script>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#111111">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="졸업네컷">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<script>if ('serviceWorker' in navigator) window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); });</script>
 <meta charset="utf-8">
 <title>졸업네컷 · 고흥동초 115회 졸업식</title>
 <script>
@@ -107,11 +116,11 @@ h2 { font-size: clamp(24px, 3.2vw, 36px); font-weight: 800; letter-spacing: -.03
 @keyframes float { 0%, 100% { translate: 0 0; } 50% { translate: 0 -12px; } }
 
 /* ---------- 02 프레임 ---------- */
-.frame-screen { flex-direction: column; align-items: center; gap: 16px; }
+.frame-screen { flex-direction: column; align-items: center; gap: 22px; }
 .frame-screen .head { text-align: center; display: grid; gap: 8px; }
 .frames { display: flex; gap: clamp(14px, 3vw, 44px); justify-content: center; flex-wrap: nowrap; }
 .frame-card { border: 0; background: none; display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 12px; border-radius: 22px; position: relative; }
-.frame-card canvas { height: min(40vh, 420px, calc((100vw - 140px) / 3 * 3)); width: auto; box-shadow: var(--shadow); outline: 1px solid var(--line); transition: transform .2s; }
+.frame-card canvas { height: min(52vh, 500px, calc((100vw - 140px) / 3 * 3)); width: auto; box-shadow: var(--shadow); outline: 1px solid var(--line); transition: transform .2s; }
 .frame-card .fname { font-family: 'Cormorant Garamond', serif; font-weight: 600; letter-spacing: .3em; font-size: 15px; }
 .frame-card .fko { font-size: 14px; color: var(--muted); margin-top: -8px; }
 .frame-card.on { background: var(--surface); outline: 2px solid var(--line-strong); }
@@ -126,15 +135,6 @@ h2 { font-size: clamp(24px, 3.2vw, 36px); font-weight: 800; letter-spacing: -.03
 .stage { position: relative; width: min(100%, calc((100dvh - 150px) * 1.451)); aspect-ratio: 804 / 554; background: #000; overflow: hidden; border-radius: 6px; box-shadow: var(--shadow); }
 .stage video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .stage video.mirror { transform: scaleX(-1); }
-.stage canvas.live { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; }
-.segstat { position: absolute; top: 16px; right: 16px; z-index: 3; padding: 8px 14px; border-radius: 99px; background: rgba(0,0,0,.55); color: #fff; font-size: 14px; font-weight: 700; }
-.themes { display: flex; gap: 10px; overflow-x: auto; max-width: 100%; padding: 4px 2px 6px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
-.themes::-webkit-scrollbar { display: none; }
-.theme-chip { flex: none; border: 1px solid var(--line); background: var(--surface); border-radius: 16px; padding: 6px 6px 8px; display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 13.5px; font-weight: 700; }
-.theme-chip canvas { width: 92px; height: 63px; border-radius: 10px; display: block; }
-.theme-chip.on { outline: 2.5px solid var(--line-strong); outline-offset: -1px; }
-.themes.small .theme-chip { padding: 4px 4px 6px; font-size: 12.5px; }
-.themes.small .theme-chip canvas { width: 70px; height: 48px; }
 .cutpill { position: absolute; top: 16px; left: 16px; display: flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 99px; background: rgba(0,0,0,.55); color: #fff; font-family: 'Cormorant Garamond', serif; font-weight: 600; letter-spacing: .22em; font-size: 16px; z-index: 3; }
 .cutpill .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--rec); animation: blink 1s steps(2) infinite; }
 @keyframes blink { 50% { opacity: .2; } }
@@ -287,10 +287,9 @@ h2 { font-size: clamp(24px, 3.2vw, 36px); font-weight: 800; letter-spacing: -.03
     <section class="screen frame-screen" id="s-frame">
       <div class="head">
         <div class="kicker">Step 01 · Frame</div>
-        <h2>프레임과 배경을 골라 주세요</h2>
+        <h2>프레임 색을 골라 주세요</h2>
       </div>
       <div class="frames" id="frames"></div>
-      <div class="themes" id="themes"></div>
       <div class="row" style="justify-content:center">
         <div class="seg" id="filterSeg">
           <button data-filter="color">컬러</button><button data-filter="bw">흑백</button>
@@ -306,8 +305,6 @@ h2 { font-size: clamp(24px, 3.2vw, 36px); font-weight: 800; letter-spacing: -.03
       <div class="stage-wrap">
         <div class="stage" id="stage">
           <video id="video" playsinline muted autoplay></video>
-          <canvas id="live" class="live" width="804" height="554" hidden></canvas>
-          <div class="segstat" id="segStat" hidden>배경 준비 중…</div>
           <div class="cutpill"><i class="dot"></i><span id="cutLabel">CUT 1 / 4</span></div>
           <div class="guide" id="guide">카메라를 보고 준비되면 ‘촬영 시작’을 눌러요</div>
           <div class="count" id="count">
@@ -344,8 +341,6 @@ h2 { font-size: clamp(24px, 3.2vw, 36px); font-weight: 800; letter-spacing: -.03
         <h2>사진이 마음에 드나요?</h2>
         <p>다시 찍고 싶은 컷을 누르면 그 컷만 다시 찍을 수 있어요.</p>
         <div class="retakes" id="retakes"></div>
-        <div class="label">배경</div>
-        <div class="themes small" id="themes2"></div>
         <div class="label">프레임</div>
         <div class="seg" id="frameSeg"></div>
         <div class="label">색감</div>
@@ -448,7 +443,7 @@ h2 { font-size: clamp(24px, 3.2vw, 36px); font-weight: 800; letter-spacing: -.03
 <div class="toast" id="toast"></div>
 
 <script>
-const APP_VERSION = '1.3.0';
+const APP_VERSION = '1.3.1';
 
 /* ================= 바꿀 수 있는 값 ================= */
 const SCHOOL_URL = 'http://goheungdong.es.jne.kr';          // 프레임 QR (고흥동초 홈페이지)
@@ -510,7 +505,7 @@ let S = Object.assign({}, DEFAULTS);
 try { Object.assign(S, JSON.parse(localStorage.getItem('nc_settings') || '{}')); } catch (e) {}
 function saveSettings() { try { localStorage.setItem('nc_settings', JSON.stringify(S)); } catch (e) {} }
 
-const state = { screen: 'start', frame: 'black', filter: 'color', theme: 'none', cut: 0, shots: [null, null, null, null], shotAt: null, run: 0, busy: false, finalCanvas: null, finalUrl: '', homeTimer: null, idleTimer: null };
+const state = { screen: 'start', frame: 'black', filter: 'color', shots: [null, null, null, null], shotAt: null, run: 0, busy: false, finalCanvas: null, finalUrl: '', homeTimer: null, idleTimer: null };
 
 /* ================= 글꼴·QR 준비 ================= */
 let fontsReady = null;
@@ -638,310 +633,28 @@ function roundRect(ctx, x, y, w, h, r) {
   ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath();
 }
 
-/* ================= 배경 지우기 + 배경 테마 ================= */
-const THEMES = [
-  { key: 'none', ko: '원본' }, { key: 'party', ko: '파티' }, { key: 'grad', ko: '졸업 무대' },
-  { key: 'class', ko: '교실 칠판' }, { key: 'night', ko: '밤하늘' }, { key: 'studio', ko: '스튜디오' }, { key: 'mix', ko: '섞어서' }
-];
-const MIX = ['party', 'grad', 'class', 'night'];
-function themeFor(i) { return state.theme === 'mix' ? MIX[i % 4] : state.theme; }
-function mk(w, h) { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; }
-function rng(seed) { return function () { seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
-const LAYER_CACHE = {};
-function themeLayer(kind, key, w, h) {
-  const id = kind + ':' + key + ':' + w + 'x' + h;
-  if (!LAYER_CACHE[id]) { const c = mk(w, h); (kind === 'bg' ? drawThemeBg : drawThemeDecor)(c.getContext('2d'), key, w, h); LAYER_CACHE[id] = c; }
-  return LAYER_CACHE[id];
-}
-function clearLayerCache() { Object.keys(LAYER_CACHE).forEach(k => delete LAYER_CACHE[k]); }
-
-function drawThemeBg(x, key, w, h) {
-  const u = w / 1206;
-  if (key === 'party') {
-    const g = x.createLinearGradient(0, 0, 0, h); g.addColorStop(0, '#ff8fc1'); g.addColorStop(.55, '#c084fc'); g.addColorStop(1, '#7c5cff');
-    x.fillStyle = g; x.fillRect(0, 0, w, h);
-    const r = rng(7), tints = ['255,255,255', '255,236,150', '255,200,230'];
-    for (let i = 0; i < 38; i++) { x.fillStyle = 'rgba(' + tints[i % 3] + ',' + (.12 + r() * .22) + ')'; x.beginPath(); x.arc(r() * w, r() * h, (10 + r() * 50) * u, 0, 7); x.fill(); }
-    [[.07, 26], [.13, 38]].forEach(([y0, sag], k) => {
-      x.strokeStyle = 'rgba(70,30,70,.45)'; x.lineWidth = 2 * u; x.beginPath();
-      for (let t = 0; t <= 1.0001; t += .02) { const px = t * w, py = h * y0 + sag * u * Math.sin(Math.PI * t * 2 + k); t ? x.lineTo(px, py) : x.moveTo(px, py); }
-      x.stroke();
-      const cols = ['#ffe27a', '#ff9fd0', '#9fe7ff', '#b9ffb0'];
-      for (let t = .02 + k * .03; t < 1; t += .06) {
-        const px = t * w, py = h * y0 + sag * u * Math.sin(Math.PI * t * 2 + k) + 9 * u;
-        x.save(); x.shadowColor = cols[Math.round(t * 50) % 4]; x.shadowBlur = 18 * u; x.fillStyle = cols[Math.round(t * 50) % 4];
-        x.beginPath(); x.ellipse(px, py, 6 * u, 9 * u, 0, 0, 7); x.fill(); x.restore();
-      }
-    });
-    const balloon = (cx, cy, col) => {
-      const rx = 52 * u, ry = 64 * u;
-      x.strokeStyle = 'rgba(255,255,255,.7)'; x.lineWidth = 1.5 * u; x.beginPath(); x.moveTo(cx, cy + ry);
-      x.bezierCurveTo(cx - 20 * u, cy + ry + 60 * u, cx + 20 * u, cy + ry + 120 * u, cx - 5 * u, cy + ry + 200 * u); x.stroke();
-      x.fillStyle = col; x.beginPath(); x.ellipse(cx, cy, rx, ry, 0, 0, 7); x.fill();
-      x.beginPath(); x.moveTo(cx - 8 * u, cy + ry + 10 * u); x.lineTo(cx + 8 * u, cy + ry + 10 * u); x.lineTo(cx, cy + ry - 2 * u); x.fill();
-      x.fillStyle = 'rgba(255,255,255,.45)'; x.beginPath(); x.ellipse(cx - rx * .38, cy - ry * .4, rx * .18, ry * .28, -.5, 0, 7); x.fill();
-    };
-    [[.07, .34, '#ffd43b'], [.15, .2, '#ff6b9a'], [.04, .16, '#74c0fc'], [.93, .34, '#63e6be'], [.85, .2, '#ffd43b'], [.96, .15, '#ff6b9a']]
-      .forEach(([bx, by, c]) => balloon(bx * w, by * h, c));
-  } else if (key === 'grad') {
-    x.fillStyle = '#16122b'; x.fillRect(0, 0, w, h);
-    const s = x.createRadialGradient(w / 2, h * .55, 10, w / 2, h * .55, w * .55);
-    s.addColorStop(0, 'rgba(255,238,200,.55)'); s.addColorStop(1, 'rgba(255,238,200,0)'); x.fillStyle = s; x.fillRect(0, 0, w, h);
-    const fl = x.createLinearGradient(0, h * .86, 0, h); fl.addColorStop(0, '#3a2718'); fl.addColorStop(1, '#140c07'); x.fillStyle = fl; x.fillRect(0, h * .86, w, h * .14);
-    const curtain = (x0, dir) => {
-      const cw = w * .17, n = 6;
-      for (let i = 0; i < n; i++) {
-        const sx = x0 + dir * i * cw / n, g = x.createLinearGradient(sx, 0, sx + dir * cw / n, 0);
-        g.addColorStop(0, '#5a0d1a'); g.addColorStop(.5, '#a31d34'); g.addColorStop(1, '#5a0d1a');
-        x.fillStyle = g; x.fillRect(Math.min(sx, sx + dir * cw / n), 0, cw / n + 1, h);
-      }
-    };
-    curtain(0, 1); curtain(w, -1);
-    x.fillStyle = '#8a1528'; x.fillRect(0, 0, w, h * .07);
-    for (let i = 0; i < 14; i++) { x.beginPath(); x.arc((i + .5) * w / 14, h * .07, w / 28, 0, Math.PI); x.fill(); }
-    x.strokeStyle = '#d9b25f'; x.lineWidth = 3 * u; x.beginPath(); x.moveTo(0, h * .07); x.lineTo(w, h * .07); x.stroke();
-    x.textAlign = 'center'; x.textBaseline = 'alphabetic'; x.fillStyle = '#f3d38a';
-    x.save(); x.shadowColor = 'rgba(243,211,138,.6)'; x.shadowBlur = 16 * u;
-    fitFont(x, 'Happy Graduation', '"Pinyon Script", cursive', 96 * u, w * .56); x.fillText('Happy Graduation', w / 2, h * .23); x.restore();
-    x.font = '600 ' + Math.round(22 * u) + 'px "Cormorant Garamond", serif'; x.fillStyle = 'rgba(243,211,138,.85)';
-    x.fillText('THE 115TH  ·  GOHEUNGDONG ELEMENTARY', w / 2, h * .29);
-  } else if (key === 'class') {
-    x.fillStyle = '#e9dfcf'; x.fillRect(0, 0, w, h);
-    const bx = w * .05, by = h * .05, bw = w * .9, bh = h * .64, fr = 18 * u;
-    x.fillStyle = '#8a5a35'; x.fillRect(bx - fr, by - fr, bw + fr * 2, bh + fr * 2);
-    x.fillStyle = '#2f5d46'; x.fillRect(bx, by, bw, bh);
-    const r = rng(3); for (let i = 0; i < 900; i++) { x.fillStyle = 'rgba(255,255,255,' + (r() * .05) + ')'; x.fillRect(bx + r() * bw, by + r() * bh, 2 * u, 2 * u); }
-    x.fillStyle = '#7a4e2d'; x.fillRect(bx - fr, by + bh + fr, bw + fr * 2, 14 * u);
-    const wg = x.createLinearGradient(0, h * .76, 0, h); wg.addColorStop(0, '#d2c1a3'); wg.addColorStop(1, '#b9a584'); x.fillStyle = wg; x.fillRect(0, h * .76, w, h * .24);
-    x.textAlign = 'center'; x.textBaseline = 'alphabetic';
-    const chalk = (t, size, y, a) => {
-      x.font = '800 ' + Math.round(size) + 'px "Pretendard Variable", Pretendard, sans-serif';
-      for (let k = 0; k < 3; k++) { x.fillStyle = 'rgba(255,255,255,' + a / (k + 1) + ')'; x.fillText(t, w / 2 + (k - 1) * 1.5 * u, y + (k % 2) * 1.5 * u); }
-    };
-    chalk('졸업을 축하해!', 84 * u, h * .19, .9);
-    chalk('고흥동초등학교 제115회 졸업식', 30 * u, h * .27, .7);
-    x.font = Math.round(54 * u) + 'px sans-serif';
-    x.fillStyle = 'rgba(255,224,102,.85)'; x.fillText('★', w * .15, h * .2);
-    x.fillStyle = 'rgba(255,158,196,.85)'; x.fillText('♥', w * .85, h * .21);
-    x.fillStyle = 'rgba(160,220,255,.8)'; x.font = Math.round(38 * u) + 'px sans-serif'; x.fillText('✿', w * .1, h * .6); x.fillText('✿', w * .9, h * .58);
-  } else if (key === 'night') {
-    const g = x.createLinearGradient(0, 0, 0, h); g.addColorStop(0, '#071233'); g.addColorStop(.6, '#1d1650'); g.addColorStop(1, '#3b2363');
-    x.fillStyle = g; x.fillRect(0, 0, w, h);
-    const r = rng(5);
-    for (let i = 0; i < 240; i++) { const a = .35 + r() * .65; x.fillStyle = 'rgba(255,255,255,' + a + ')'; x.beginPath(); x.arc(r() * w, r() * h * .85, (.6 + r() * 1.8) * u, 0, 7); x.fill(); }
-    x.save(); x.shadowColor = 'rgba(255,244,207,.8)'; x.shadowBlur = 40 * u; x.fillStyle = '#fff4cf';
-    x.beginPath(); x.arc(w * .86, h * .17, 44 * u, 0, 7); x.fill(); x.restore();
-    [[.12, .1], [.6, .06]].forEach(([sx, sy]) => {
-      const lg = x.createLinearGradient(w * sx, h * sy, w * sx + 160 * u, h * sy + 70 * u); lg.addColorStop(0, 'rgba(255,255,255,0)'); lg.addColorStop(1, 'rgba(255,255,255,.9)');
-      x.strokeStyle = lg; x.lineWidth = 2.5 * u; x.beginPath(); x.moveTo(w * sx, h * sy); x.lineTo(w * sx + 160 * u, h * sy + 70 * u); x.stroke();
-    });
-    x.fillStyle = '#0b0f24'; x.beginPath(); x.moveTo(0, h);
-    [[0, .84], [.12, .76], [.25, .83], [.4, .74], [.55, .82], [.7, .73], [.85, .81], [1, .77]].forEach(([px, py]) => x.lineTo(px * w, py * h));
-    x.lineTo(w, h); x.fill();
-  } else if (key === 'studio') {
-    const g = x.createRadialGradient(w / 2, h * .42, 20, w / 2, h * .42, w * .75);
-    g.addColorStop(0, '#fffaf3'); g.addColorStop(.6, '#efe4d6'); g.addColorStop(1, '#d6c7b3');
-    x.fillStyle = g; x.fillRect(0, 0, w, h);
-  }
-}
-function drawThemeDecor(x, key, w, h) {
-  const u = w / 1206;
-  const spot = r => { // 얼굴을 가리지 않게 위쪽 띠와 양옆에만
-    const side = r() < .5; return side ? [r() < .5 ? r() * .17 * w : w - r() * .17 * w, r() * h] : [r() * w, r() * .15 * h];
-  };
-  if (key === 'party' || key === 'grad') {
-    const r = rng(key === 'party' ? 11 : 13);
-    const cols = key === 'party' ? ['#ffd43b', '#ff6b9a', '#4dabf7', '#69db7c', '#ffffff', '#b197fc'] : ['#f3d38a', '#ffffff', '#e7b84a', '#fff1c1'];
-    for (let i = 0; i < 70; i++) {
-      const [cx, cy] = spot(r); x.save(); x.translate(cx, cy); x.rotate(r() * 6.3); x.fillStyle = cols[i % cols.length];
-      if (i % 3) x.fillRect(-4 * u, -8 * u, 8 * u, 16 * u); else { x.beginPath(); x.arc(0, 0, 5 * u, 0, 7); x.fill(); }
-      x.restore();
-    }
-  }
-  if (key === 'grad') {
-    const cap = (cx, cy, rot, s) => {
-      x.save(); x.translate(cx, cy); x.rotate(rot); x.scale(s * u, s * u);
-      x.fillStyle = '#1b1b1b'; x.beginPath(); x.moveTo(-26, 22); x.lineTo(26, 22); x.lineTo(22, 40); x.lineTo(-22, 40); x.fill();
-      x.fillStyle = '#262626'; x.beginPath(); x.moveTo(0, 0); x.lineTo(60, 16); x.lineTo(0, 32); x.lineTo(-60, 16); x.fill();
-      x.strokeStyle = '#e7b84a'; x.lineWidth = 3; x.beginPath(); x.moveTo(0, 16); x.lineTo(44, 24); x.lineTo(44, 52); x.stroke();
-      x.fillStyle = '#e7b84a'; x.fillRect(40, 50, 8, 16); x.restore();
-    };
-    cap(w * .1, h * .1, -.35, 1.25); cap(w * .9, h * .08, .4, 1.1); cap(w * .06, h * .55, .2, .9);
-  }
-  if (key === 'night') {
-    const r = rng(17);
-    for (let i = 0; i < 9; i++) {
-      const [cx, cy] = spot(r), s = (8 + r() * 10) * u;
-      x.save(); x.translate(cx, cy); x.shadowColor = '#fff'; x.shadowBlur = 10 * u; x.fillStyle = '#fffbe6';
-      x.beginPath(); x.moveTo(0, -s); x.quadraticCurveTo(0, 0, s, 0); x.quadraticCurveTo(0, 0, 0, s); x.quadraticCurveTo(0, 0, -s, 0); x.quadraticCurveTo(0, 0, 0, -s); x.fill(); x.restore();
-    }
-  }
-}
-
-/* 사람만 남기고 테마 배경 위에 합성 */
-const TMP_CANVAS = {};
-function compositeTo(ctx, raw, mask, key, w, h) {
-  if (!mask || key === 'none') { ctx.drawImage(raw, 0, 0, w, h); return; }
-  ctx.drawImage(themeLayer('bg', key, w, h), 0, 0);
-  const id = w + 'x' + h, p = TMP_CANVAS[id] || (TMP_CANVAS[id] = mk(w, h)), px = p.getContext('2d');
-  px.globalCompositeOperation = 'source-over'; px.clearRect(0, 0, w, h); px.drawImage(raw, 0, 0, w, h);
-  px.globalCompositeOperation = 'destination-in'; px.drawImage(mask, 0, 0, w, h);
-  px.globalCompositeOperation = 'source-over';
-  ctx.drawImage(p, 0, 0);
-  ctx.drawImage(themeLayer('decor', key, w, h), 0, 0);
-}
-function shotViewKey(s, key) {
-  if (!s) return null;
-  if (!s.mask || key === 'none') return s.raw;
-  s.cache = s.cache || {};
-  if (!s.cache[key]) { const c = mk(SHOT_W, SHOT_H); compositeTo(c.getContext('2d'), s.raw, s.mask, key, SHOT_W, SHOT_H); s.cache[key] = c; }
-  return s.cache[key];
-}
-function views(shots) { return shots.map((s, i) => shotViewKey(s, themeFor(i))); }
-
-/* MediaPipe 인물 분리 (태블릿 안에서만 처리, 사진을 밖으로 보내지 않음) */
-const SEG_BASE = 'https://cdn.jsdelivr.net/npm/@mediapipe/selfie_segmentation@0.1.1675465747/';
-const SEG_W = 480, SEG_H = 331;
-let segObj = null, segLoading = null, segTarget = null, segChain = Promise.resolve(), segFailed = false;
-function loadScript(src) {
-  return new Promise((res, rej) => { const s = document.createElement('script'); s.src = src; s.crossOrigin = 'anonymous'; s.onload = res; s.onerror = () => rej(new Error('불러오기 실패')); document.head.appendChild(s); });
-}
-function loadSegmenter() {
-  if (segObj) return Promise.resolve(segObj);
-  if (!segLoading) {
-    segLoading = (async () => {
-      if (typeof SelfieSegmentation === 'undefined') await loadScript(SEG_BASE + 'selfie_segmentation.js');
-      const s = new SelfieSegmentation({ locateFile: f => SEG_BASE + f });
-      s.setOptions({ modelSelection: 1 });
-      s.onResults(r => { const t = segTarget; segTarget = null; if (t) { maskFrom(r.segmentationMask, t.out); t.res(); } });
-      await s.initialize();
-      segObj = s; segFailed = false; return s;
-    })();
-    segLoading.catch(() => { segLoading = null; segFailed = true; });
-  }
-  return segLoading;
-}
-function maskFrom(img, out) {
-  const x = out.getContext('2d', { willReadFrequently: true }), w = out.width, h = out.height;
-  x.clearRect(0, 0, w, h); x.drawImage(img, 0, 0, w, h);
-  const d = x.getImageData(0, 0, w, h), a = d.data, n = w * h;
-  // 가장자리 계단 현상을 줄이려고 살짝 흐리게(가로·세로 상자 흐림 2번) 한 뒤 경계를 부드럽게
-  let v = new Float32Array(n), t2 = new Float32Array(n);
-  for (let i = 0; i < n; i++) v[i] = a[i * 4] / 255;
-  const R = 2, span = R * 2 + 1;
-  for (let pass = 0; pass < 2; pass++) {
-    for (let yy = 0; yy < h; yy++) { let acc = 0; const row = yy * w;
-      for (let k = -R; k <= R; k++) acc += v[row + Math.min(w - 1, Math.max(0, k))];
-      for (let xx = 0; xx < w; xx++) { t2[row + xx] = acc / span; acc += v[row + Math.min(w - 1, xx + R + 1)] - v[row + Math.max(0, xx - R)]; } }
-    for (let xx = 0; xx < w; xx++) { let acc = 0;
-      for (let k = -R; k <= R; k++) acc += t2[Math.min(h - 1, Math.max(0, k)) * w + xx];
-      for (let yy = 0; yy < h; yy++) { v[yy * w + xx] = acc / span; acc += t2[Math.min(h - 1, yy + R + 1) * w + xx] - t2[Math.max(0, yy - R) * w + xx]; } }
-  }
-  for (let i = 0; i < n; i++) {
-    let t = (v[i] - .28) / .44; t = t < 0 ? 0 : t > 1 ? 1 : t;
-    const j = i * 4; a[j + 3] = t * t * (3 - 2 * t) * 255; a[j] = a[j + 1] = a[j + 2] = 255;
-  }
-  x.putImageData(d, 0, 0);
-}
-function segment(src) {
-  const job = segChain.then(async () => {
-    await loadSegmenter();
-    const small = mk(SEG_W, SEG_H); small.getContext('2d').drawImage(src, 0, 0, SEG_W, SEG_H);
-    const out = mk(SEG_W, SEG_H);
-    await Promise.race([
-      new Promise((res, rej) => { segTarget = { out: out, res: res }; segObj.send({ image: small }).catch(rej); }),
-      sleep(6000).then(() => { segTarget = null; throw new Error('시간 초과'); })
-    ]);
-    return out;
-  });
-  segChain = job.catch(() => {});
-  return job;
-}
-/* 찍은 컷: 원본은 바로 저장하고, 배경 지우기 결과(mask)는 뒤에서 채움 */
-function makeShot(raw) {
-  const s = { raw: raw, mask: null, cache: {} };
-  if (!segFailed) {
-    s.pending = segment(raw).then(m => { s.mask = m; s.cache = {}; onMaskReady(); }).catch(() => {});
-  }
-  return s;
-}
-function onMaskReady() {
-  if (state.screen === 'review') renderReview();
-  else if (state.screen === 'shoot') renderThumbs(queue.length ? queue[0] : -1);
-}
-
-/* 미리보기용 그림 (사람 실루엣 + 실루엣 마스크) */
-function silhouettes(x, i, color) {
-  x.fillStyle = color;
-  [[.38, .44], [.62, .46]].forEach(([hx, hy], k) => {
+/* 미리보기용 그림 (사람 실루엣) */
+function placeholder(i) {
+  const c = document.createElement('canvas'); c.width = SHOT_W; c.height = SHOT_H;
+  const x = c.getContext('2d');
+  const tones = [['#d9d3ca', '#b9b1a6'], ['#cfd3d6', '#a9afb4'], ['#d8cfd0', '#b4a8a9'], ['#d3d6cc', '#adb2a4']][i % 4];
+  const g = x.createLinearGradient(0, 0, 0, SHOT_H); g.addColorStop(0, tones[0]); g.addColorStop(1, tones[1]);
+  x.fillStyle = g; x.fillRect(0, 0, SHOT_W, SHOT_H);
+  x.fillStyle = 'rgba(70,64,58,.55)';
+  const heads = [[.38, .44], [.62, .46]];
+  heads.forEach(([hx, hy], k) => {
     const cx = SHOT_W * (hx + (i % 2 ? .02 : -.02) * (k ? 1 : -1)), cy = SHOT_H * hy, r = SHOT_H * .15;
     x.beginPath(); x.arc(cx, cy, r, 0, Math.PI * 2); x.fill();
     x.beginPath(); x.ellipse(cx, cy + r * 2.6, r * 1.9, r * 1.35, 0, Math.PI, 0); x.fill();
     x.fillRect(cx - r * 1.9, cy + r * 2.6, r * 3.8, SHOT_H);
   });
+  return c;
 }
-function placeholder(i) {
-  const c = mk(SHOT_W, SHOT_H), x = c.getContext('2d');
-  const tones = [['#d9d3ca', '#b9b1a6'], ['#cfd3d6', '#a9afb4'], ['#d8cfd0', '#b4a8a9'], ['#d3d6cc', '#adb2a4']][i % 4];
-  const g = x.createLinearGradient(0, 0, 0, SHOT_H); g.addColorStop(0, tones[0]); g.addColorStop(1, tones[1]);
-  x.fillStyle = g; x.fillRect(0, 0, SHOT_W, SHOT_H);
-  silhouettes(x, i, 'rgb(118,110,102)');
-  const m = mk(SHOT_W, SHOT_H); silhouettes(m.getContext('2d'), i, '#fff');
-  return { raw: c, mask: m, cache: {} };
-}
-const PHS = [0, 1, 2, 3].map(placeholder);
-
-/* 배경 고르기 버튼 */
-const THUMB_CACHE = {};
-function themeThumb(key, w, h) {
-  const id = key + w;
-  if (THUMB_CACHE[id]) return THUMB_CACHE[id];
-  const c = mk(w, h), x = c.getContext('2d');
-  if (key === 'mix') MIX.forEach((k, i) => { const q = mk(w, h); compositeTo(q.getContext('2d'), PHS[1].raw, PHS[1].mask, k, w, h); x.drawImage(q, (i % 2) * w / 2, (i >> 1) * h / 2, w / 2, h / 2); });
-  else compositeTo(x, PHS[1].raw, PHS[1].mask, key, w, h);
-  return (THUMB_CACHE[id] = c);
-}
-function renderThemePicker(id, small) {
-  const box = $(id); box.innerHTML = '';
-  THEMES.forEach(t => {
-    const b = document.createElement('button');
-    b.className = 'theme-chip' + (state.theme === t.key ? ' on' : '');
-    const c = themeThumb(t.key, 168, 116), img = mk(168, 116); img.getContext('2d').drawImage(c, 0, 0);
-    b.appendChild(img); b.insertAdjacentHTML('beforeend', '<span>' + t.ko + '</span>');
-    b.onclick = () => {
-      if (t.key !== 'none' && segFailed) { loadSegmenter().catch(() => toast('배경 지우기를 불러오지 못했어요. 인터넷 연결을 확인해 주세요.')); }
-      state.theme = t.key; box.querySelectorAll('.theme-chip').forEach(x => x.classList.toggle('on', x === b));
-      if (id === 'themes') renderFrameCards(); else renderReview();
-    };
-    box.appendChild(b);
-  });
-}
-
-/* 촬영 화면 실시간 합성 */
-let liveRun = 0;
-async function startLive() {
-  const my = ++liveRun, lc = $('live'), lx = lc.getContext('2d'), raw = mk(804, 554);
-  while (my === liveRun && state.screen === 'shoot') {
-    const key = themeFor(state.cut || 0);
-    if (key === 'none' || fallbackMode || !video.videoWidth || segFailed) { lc.hidden = true; $('segStat').hidden = true; await sleep(250); continue; }
-    if (!segObj) {
-      $('segStat').hidden = false;
-      try { await loadSegmenter(); } catch (e) { $('segStat').hidden = true; toast('배경 지우기를 불러오지 못해 원본으로 보여요'); continue; }
-    }
-    cropTo(video, video.videoWidth, video.videoHeight, S.mirror, raw);
-    let m; try { m = await segment(raw); } catch (e) { await sleep(300); continue; }
-    if (my !== liveRun) break;
-    compositeTo(lx, raw, m, key, 804, 554);
-    lc.hidden = false; $('segStat').hidden = true;
-    await new Promise(r => requestAnimationFrame(r));
-  }
-}
-function stopLive() { liveRun++; $('live').hidden = true; $('segStat').hidden = true; }
+const PH_SHOTS = [0, 1, 2, 3].map(placeholder);
 
 /* ================= 화면 이동 ================= */
 const ORDER = ['frame', 'shoot', 'review', 'done'];
 function show(name) {
-  if (state.screen === 'shoot' && name !== 'shoot') stopLive();
   state.screen = name;
   document.querySelectorAll('.screen').forEach(s => s.classList.toggle('on', s.id === 's-' + name));
   const idx = ORDER.indexOf(name);
@@ -965,10 +678,9 @@ function resetIdle() {
 /* ================= 01 시작 ================= */
 async function renderStart() {
   await loadFonts(); await waitQR();
-  clearLayerCache(); Object.keys(THUMB_CACHE).forEach(k => delete THUMB_CACHE[k]); PHS.forEach(p => p.cache = {});
   const box = $('startStrips'); box.innerHTML = '';
   ['white', 'black', 'beige'].forEach((k, i) => {
-    const c = compose(PHS.map((p, j) => shotViewKey(p, MIX[j])), k, i === 1 ? 'bw' : 'color', new Date());
+    const c = compose(PH_SHOTS, k, i === 1 ? 'bw' : 'color', new Date());
     box.appendChild(c);
   });
 }
@@ -979,7 +691,6 @@ $('s-start').addEventListener('click', e => {
     toast('새 탭이 막혀서 이 화면에서 찍어요 (카메라 앱 사용)');
   }
   unlockAudio();
-  loadSegmenter().catch(() => {});
   state.shots = [null, null, null, null];
   show('frame'); renderFrames();
 });
@@ -987,28 +698,24 @@ $('s-start').addEventListener('click', e => {
 /* ================= 02 프레임 ================= */
 const CHECK_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg>';
 function renderFrames() {
-  renderFrameCards();
-  renderThemePicker('themes');
-  paintSeg('filterSeg', 'filter', state.filter);
-}
-function renderFrameCards() {
   const box = $('frames'); box.innerHTML = '';
   Object.keys(FRAMES).forEach(k => {
     const b = document.createElement('button');
     b.className = 'frame-card' + (state.frame === k ? ' on' : '');
     b.innerHTML = '<span class="check">' + CHECK_SVG + '</span>';
-    b.appendChild(compose(views(PHS), k, state.filter, new Date()));
+    b.appendChild(compose(PH_SHOTS, k, state.filter, new Date()));
     b.insertAdjacentHTML('beforeend', '<span class="fname">' + FRAMES[k].en + '</span><span class="fko">' + FRAMES[k].ko + '</span>');
     b.onclick = () => { state.frame = k; box.querySelectorAll('.frame-card').forEach(x => x.classList.toggle('on', x === b)); };
     box.appendChild(b);
   });
+  paintSeg('filterSeg', 'filter', state.filter);
 }
 function paintSeg(id, key, val) {
   $(id).querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset[key] === String(val)));
 }
 $('filterSeg').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
-  state.filter = b.dataset.filter; renderFrameCards(); paintSeg('filterSeg', 'filter', state.filter);
+  state.filter = b.dataset.filter; renderFrames();
 });
 $('toShoot').onclick = () => enterShoot([0, 1, 2, 3]);
 
@@ -1038,14 +745,14 @@ async function startCamera() {
 function stopCamera() { if (stream) { stream.getTracks().forEach(t => t.stop()); stream = null; } }
 
 /* 화면에 보이는 그대로(가운데 맞춰 자르기) 한 컷 저장 */
-function cropTo(src, sw, sh, mirror, target) {
-  const c = target || mk(SHOT_W, SHOT_H), W2 = c.width, H2 = c.height;
+function cropTo(src, sw, sh, mirror) {
+  const c = document.createElement('canvas'); c.width = SHOT_W; c.height = SHOT_H;
   const x = c.getContext('2d');
-  const want = W2 / H2; let cw = sw, ch = sw / want;
+  const want = SHOT_W / SHOT_H; let cw = sw, ch = sw / want;
   if (ch > sh) { ch = sh; cw = sh * want; }
   const cx = (sw - cw) / 2, cy = (sh - ch) / 2;
-  x.save(); if (mirror) { x.translate(W2, 0); x.scale(-1, 1); }
-  x.drawImage(src, cx, cy, cw, ch, 0, 0, W2, H2); x.restore();
+  if (mirror) { x.translate(SHOT_W, 0); x.scale(-1, 1); }
+  x.drawImage(src, cx, cy, cw, ch, 0, 0, SHOT_W, SHOT_H);
   return c;
 }
 function captureFrame() { return cropTo(video, video.videoWidth, video.videoHeight, S.mirror); }
@@ -1055,25 +762,24 @@ function renderThumbs(current) {
   state.shots.forEach((s, i) => {
     const d = document.createElement('div');
     d.className = 'thumb' + (s ? ' has' : '') + (i === current ? ' now' : '');
-    if (s) { const c = mk(240, 166), x = c.getContext('2d'); x.drawImage(shotViewKey(s, themeFor(i)), 0, 0, 240, 166); if (state.filter === 'bw') tone(x, 0, 0, 240, 166, 'bw'); d.appendChild(c); }
+    if (s) { const c = document.createElement('canvas'); c.width = 240; c.height = 166; const x = c.getContext('2d'); x.drawImage(s, 0, 0, 240, 166); if (state.filter === 'bw') tone(x, 0, 0, 240, 166, 'bw'); d.appendChild(c); }
     d.insertAdjacentHTML('beforeend', '<span>' + (i + 1) + '</span>');
     box.appendChild(d);
   });
 }
-function setCutLabel(i) { state.cut = i; $('cutLabel').textContent = 'CUT ' + (i + 1) + ' / 4'; }
+function setCutLabel(i) { $('cutLabel').textContent = 'CUT ' + (i + 1) + ' / 4'; }
 
 async function enterShoot(indices) {
   queue = indices.slice();
   show('shoot');
   video.classList.toggle('mirror', !!S.mirror);
-  video.style.filter = $('live').style.filter = state.filter === 'bw' ? 'grayscale(1) contrast(1.1)' : 'none';
+  video.style.filter = state.filter === 'bw' ? 'grayscale(1) contrast(1.1)' : 'none';
   renderThumbs(queue[0]); setCutLabel(queue[0]);
   $('shootBtn').disabled = false; $('shootBack').disabled = false;
   $('shootBtn').textContent = indices.length === 1 ? (indices[0] + 1) + '번 컷 다시 찍기' : '촬영 시작';
   $('guide').textContent = '카메라를 보고 준비되면 ‘촬영 시작’을 눌러요';
   $('guide').hidden = false;
   await startCamera();
-  startLive();
 }
 
 $('shootBtn').onclick = async () => {
@@ -1090,7 +796,7 @@ $('shootBtn').onclick = async () => {
       await countdown(S.count, run);
       const shot = captureFrame();
       flash(); shutter();
-      state.shots[i] = makeShot(shot); state.shotAt = new Date();
+      state.shots[i] = shot; state.shotAt = new Date();
       queue.shift();
       renderThumbs(queue.length ? queue[0] : -1);
       await sleep(queue.length ? 1300 : 900);
@@ -1128,7 +834,7 @@ $('fileCam').onchange = e => {
   const img = new Image();
   img.onload = () => {
     const i = queue.shift();
-    state.shots[i] = makeShot(cropTo(img, img.naturalWidth, img.naturalHeight, false));
+    state.shots[i] = cropTo(img, img.naturalWidth, img.naturalHeight, false);
     state.shotAt = new Date();
     URL.revokeObjectURL(img.src);
     if (queue.length) { renderThumbs(queue[0]); setCutLabel(queue[0]); $('shootBtn').textContent = (queue[0] + 1) + '번 컷 찍기'; }
@@ -1162,20 +868,19 @@ function shutter() {
 /* ================= 04 확인 ================= */
 function goReview() {
   show('review');
-  renderThemePicker('themes2');
   const fs = $('frameSeg'); fs.innerHTML = '';
   Object.keys(FRAMES).forEach(k => { fs.insertAdjacentHTML('beforeend', '<button data-frame="' + k + '">' + FRAMES[k].ko + '</button>'); });
   renderReview();
 }
 function renderReview() {
-  compose(views(state.shots), state.frame, state.filter, state.shotAt, $('reviewCanvas'));
+  compose(state.shots, state.frame, state.filter, state.shotAt, $('reviewCanvas'));
   paintSeg('frameSeg', 'frame', state.frame);
   paintSeg('filterSeg2', 'filter', state.filter);
   const box = $('retakes'); box.innerHTML = '';
   state.shots.forEach((s, i) => {
     const b = document.createElement('button');
     const c = document.createElement('canvas'); c.width = 240; c.height = 166;
-    const x = c.getContext('2d'); if (s) { x.drawImage(shotViewKey(s, themeFor(i)), 0, 0, 240, 166); tone(x, 0, 0, 240, 166, state.filter); }
+    const x = c.getContext('2d'); if (s) { x.drawImage(s, 0, 0, 240, 166); tone(x, 0, 0, 240, 166, state.filter); }
     b.appendChild(c);
     b.insertAdjacentHTML('beforeend', '<span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg> ' + (i + 1) + '번 다시</span>');
     b.onclick = () => enterShoot([i]);
@@ -1191,8 +896,7 @@ $('printBtn').onclick = () => finish();
 async function finish() {
   show('done');
   $('saving').hidden = false; $('ready').hidden = true; $('failed').hidden = true;
-  await Promise.all(state.shots.map(s => s && s.pending));
-  const cv = compose(views(state.shots), state.frame, state.filter, state.shotAt);
+  const cv = compose(state.shots, state.frame, state.filter, state.shotAt);
   state.finalCanvas = cv;
   const dataUrl = cv.toDataURL('image/jpeg', 0.92);
   $('finalImg').src = dataUrl;
